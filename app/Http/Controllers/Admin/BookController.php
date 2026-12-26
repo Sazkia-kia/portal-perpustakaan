@@ -49,7 +49,7 @@ class BookController extends Controller
         ]);
 
         if ($request->hasFile('cover_image')) {
-            $validated['cover_image'] = $request->file('cover_image')->store('book_covers', 'public');
+            $validated['cover_image'] = $request->file('cover_image')->store('book_covers', config('filesystems.default'));
         }
 
         Book::create($validated);
@@ -78,10 +78,8 @@ class BookController extends Controller
         ]);
 
         if ($request->hasFile('cover_image')) {
-            $newPath = $request->file('cover_image')->store('book_covers', 'public');
-            if ($book->cover_image && Storage::disk('public')->exists($book->cover_image)) {
-                Storage::disk('public')->delete($book->cover_image);
-            }
+            $newPath = $request->file('cover_image')->store('book_covers', config('filesystems.default'));
+            $this->deleteImage($book->cover_image);
             $validated['cover_image'] = $newPath;
         } else {
             unset($validated['cover_image']);
@@ -94,12 +92,27 @@ class BookController extends Controller
 
     public function destroy(Book $book)
     {
-        if ($book->cover_image && Storage::disk('public')->exists($book->cover_image)) {
-            Storage::disk('public')->delete($book->cover_image);
-        }
+        $this->deleteImage($book->cover_image);
 
         $book->delete();
 
         return redirect()->route('admin.books.index')->with('success', 'Buku berhasil dihapus.');
+    }
+
+    /**
+     * Remove a cover from both the local public disk and the configured
+     * default disk (Supabase in production).
+     */
+    private function deleteImage(?string $path): void
+    {
+        if (! $path) {
+            return;
+        }
+
+        foreach (array_unique(['public', config('filesystems.default', 'public')]) as $disk) {
+            if (Storage::disk($disk)->exists($path)) {
+                Storage::disk($disk)->delete($path);
+            }
+        }
     }
 }

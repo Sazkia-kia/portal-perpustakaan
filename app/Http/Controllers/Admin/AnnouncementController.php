@@ -31,7 +31,7 @@ class AnnouncementController extends Controller
         $validated['is_active'] = $request->boolean('is_active', true);
 
         if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('announcement_images', 'public');
+            $validated['image'] = $request->file('image')->store('announcement_images', config('filesystems.default'));
         }
 
         Announcement::create($validated);
@@ -55,10 +55,8 @@ class AnnouncementController extends Controller
         $validated['is_active'] = $request->boolean('is_active');
 
         if ($request->hasFile('image')) {
-            $newPath = $request->file('image')->store('announcement_images', 'public');
-            if ($announcement->image && Storage::disk('public')->exists($announcement->image)) {
-                Storage::disk('public')->delete($announcement->image);
-            }
+            $newPath = $request->file('image')->store('announcement_images', config('filesystems.default'));
+            $this->deleteImage($announcement->image);
             $validated['image'] = $newPath;
         } else {
             unset($validated['image']);
@@ -71,12 +69,27 @@ class AnnouncementController extends Controller
 
     public function destroy(Announcement $announcement)
     {
-        if ($announcement->image && Storage::disk('public')->exists($announcement->image)) {
-            Storage::disk('public')->delete($announcement->image);
-        }
+        $this->deleteImage($announcement->image);
 
         $announcement->delete();
 
         return redirect()->route('admin.announcements.index')->with('success', 'Pengumuman berhasil dihapus.');
+    }
+
+    /**
+     * Remove an image from both the local public disk and the configured
+     * default disk (Supabase in production).
+     */
+    private function deleteImage(?string $path): void
+    {
+        if (! $path) {
+            return;
+        }
+
+        foreach (array_unique(['public', config('filesystems.default', 'public')]) as $disk) {
+            if (Storage::disk($disk)->exists($path)) {
+                Storage::disk($disk)->delete($path);
+            }
+        }
     }
 }

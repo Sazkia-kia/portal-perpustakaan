@@ -22,45 +22,10 @@
     $totalBooks = Book::count();
     $availableBooks = Book::where('stock', '>', 0)->count();
 
+    // Delegate to the shared imageUrl() helper (app/helpers.php) so local and
+    // Supabase-hosted images resolve consistently.
     $imageUrl = function ($path, $fallback = null) {
-        if (!$path) {
-            return $fallback ? asset($fallback) : asset('images/library-bookshelves.jpg');
-        }
-
-        $path = str_replace('\\', '/', trim($path));
-
-        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
-            return $path;
-        }
-
-        $path = ltrim($path, '/');
-
-        if (str_starts_with($path, 'public/')) {
-            $path = substr($path, 7);
-        }
-
-        if (str_starts_with($path, 'storage/')) {
-            return asset($path);
-        }
-
-        // Cek file di folder public
-        if (file_exists(public_path($path))) {
-            return asset($path);
-        }
-
-        // Cek file di storage/app/public
-        if (\Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
-            return asset('storage/' . $path);
-        }
-
-        // Cek kemungkinan gambar tersimpan langsung di public/images
-        $filename = basename($path);
-
-        if (file_exists(public_path('images/' . $filename))) {
-            return asset('images/' . $filename);
-        }
-
-        return $fallback ? asset($fallback) : asset('images/library-bookshelves.jpg');
+        return imageUrl($path, $fallback ?? 'images/library-bookshelves.jpg');
     };
 
     $heroImage = asset('images/library-hero.jpg');

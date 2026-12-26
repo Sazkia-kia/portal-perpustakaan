@@ -100,25 +100,7 @@
                     @forelse($news as $item)
 
                         @php
-                            $imageUrl = null;
-                            $image = $item->image;
-
-                            if ($image) {
-                                if (filter_var($image, FILTER_VALIDATE_URL)) {
-                                    $imageUrl = $image;
-                                } elseif (file_exists(public_path($image))) {
-                                    $imageUrl = asset($image);
-                                } elseif (file_exists(storage_path('app/public/' . $image))) {
-                                    $imageUrl = asset('storage/' . $image);
-                                }
-                            }
-
-                            if (!$imageUrl) {
-                                $fallback = 'images/library-digital-service.jpg';
-                                if (file_exists(public_path($fallback))) {
-                                    $imageUrl = asset($fallback);
-                                }
-                            }
+                            $imageUrl = imageUrl($item->image, 'images/library-digital-service.jpg');
                         @endphp
 
                         <tr class="transition hover:bg-stone-50">

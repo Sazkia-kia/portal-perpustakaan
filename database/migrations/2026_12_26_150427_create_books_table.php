@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->string('author');
             $table->string('publisher')->nullable();
-            $table->year('publication_year')->nullable();
+            $table->integer('publication_year')->nullable();
             $table->string('isbn')->nullable()->unique();
             $table->string('category');
             $table->text('description')->nullable();

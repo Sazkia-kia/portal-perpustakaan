@@ -111,43 +111,10 @@
         | 5. news/nama-file.jpg (Laravel public storage)
         */
 
+        // Delegate to the shared getNewsImage() helper (app/helpers.php).
+        // Returns null when empty so the existing placeholder block still renders.
         $getNewsImage = function ($path) {
-            if (!$path) {
-                return null;
-            }
-
-            $path = trim(str_replace('\\', '/', $path));
-
-            // URL eksternal atau Supabase
-            if (preg_match('/^https?:\/\//i', $path)) {
-                return $path;
-            }
-
-            // Hapus awalan slash
-            $path = ltrim($path, '/');
-
-            // File di public/images
-            if (str_starts_with($path, 'public/images/')) {
-                $path = substr($path, 7);
-                return asset($path);
-            }
-
-            if (str_starts_with($path, 'images/')) {
-                return asset($path);
-            }
-
-            // File yang sudah memiliki awalan storage/
-            if (str_starts_with($path, 'storage/')) {
-                return asset($path);
-            }
-
-            // File dengan awalan public/
-            if (str_starts_with($path, 'public/')) {
-                $path = substr($path, 7);
-            }
-
-            // File yang tersimpan pada Laravel public disk
-            return \Illuminate\Support\Facades\Storage::disk('public')->url($path);
+            return getNewsImage($path);
         };
     @endphp
 

@@ -7,19 +7,7 @@
 @section('content')
 
 @php
-    $logoUrl = null;
-
-    if (!empty($profile->logo)) {
-        if (filter_var($profile->logo, FILTER_VALIDATE_URL)) {
-            $logoUrl = $profile->logo;
-        } elseif (file_exists(public_path($profile->logo))) {
-            $logoUrl = asset($profile->logo);
-        } elseif (file_exists(storage_path('app/public/' . $profile->logo))) {
-            $logoUrl = asset('storage/' . ltrim($profile->logo, '/'));
-        } elseif (file_exists(public_path('storage/' . $profile->logo))) {
-            $logoUrl = asset('storage/' . ltrim($profile->logo, '/'));
-        }
-    }
+    $logoUrl = imageUrl($profile->logo);
 @endphp
 
 <div class="mb-8">

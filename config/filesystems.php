@@ -47,6 +47,23 @@ return [
             'report' => false,
         ],
 
+        // Supabase Storage (S3-compatible API).
+        // Values come from Supabase Dashboard -> Storage -> S3 settings.
+        // Endpoint example: https://<project-ref>.supabase.co/storage/v1
+        // Key = S3 Access Key ID, Secret = S3 Secret Access Key.
+        'supabase' => [
+            'driver' => 's3',
+            'key' => env('SUPABASE_STORAGE_KEY'),
+            'secret' => env('SUPABASE_STORAGE_SECRET'),
+            'region' => env('SUPABASE_STORAGE_REGION', 'us-east-1'),
+            'bucket' => env('SUPABASE_STORAGE_BUCKET'),
+            'url' => env('SUPABASE_STORAGE_URL'),
+            'endpoint' => env('SUPABASE_STORAGE_ENDPOINT'),
+            'use_path_style_endpoint' => env('SUPABASE_STORAGE_USE_PATH_STYLE', true),
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

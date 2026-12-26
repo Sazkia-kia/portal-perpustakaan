@@ -33,7 +33,7 @@ class NewsController extends Controller
         $validated['author_id'] = Auth::id();
 
         if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('news_images', 'public');
+            $validated['image'] = $request->file('image')->store('news_images', config('filesystems.default'));
         }
 
         News::create($validated);
@@ -56,10 +56,8 @@ class NewsController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $newPath = $request->file('image')->store('news_images', 'public');
-            if ($news->image && Storage::disk('public')->exists($news->image)) {
-                Storage::disk('public')->delete($news->image);
-            }
+            $newPath = $request->file('image')->store('news_images', config('filesystems.default'));
+            $this->deleteImage($news->image);
             $validated['image'] = $newPath;
         } else {
             unset($validated['image']);
@@ -72,12 +70,27 @@ class NewsController extends Controller
 
     public function destroy(News $news)
     {
-        if ($news->image && Storage::disk('public')->exists($news->image)) {
-            Storage::disk('public')->delete($news->image);
-        }
+        $this->deleteImage($news->image);
 
         $news->delete();
 
         return redirect()->route('admin.news.index')->with('success', 'Berita berhasil dihapus.');
+    }
+
+    /**
+     * Remove an image from both the local public disk and the configured
+     * default disk (Supabase in production) so old and new files are cleaned.
+     */
+    private function deleteImage(?string $path): void
+    {
+        if (! $path) {
+            return;
+        }
+
+        foreach (array_unique(['public', config('filesystems.default', 'public')]) as $disk) {
+            if (Storage::disk($disk)->exists($path)) {
+                Storage::disk($disk)->delete($path);
+            }
+        }
     }
 }

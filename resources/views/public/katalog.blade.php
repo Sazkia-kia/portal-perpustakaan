@@ -87,42 +87,9 @@
 
         $categoryOptions = $categories ?? $bookRows->pluck('category')->filter()->unique()->sort()->values();
 
+        // Delegate to the shared getBookImage() helper (app/helpers.php).
         $getBookImage = function ($path) {
-            $fallback = asset('images/featured-book-1.jpg');
-
-            if (empty($path)) {
-                return $fallback;
-            }
-
-            $path = trim(str_replace('\\', '/', $path));
-
-            if (preg_match('/^https?:\/\//i', $path)) {
-                return $path;
-            }
-
-            $path = ltrim($path, '/');
-
-            if (str_starts_with($path, 'public/')) {
-                $path = substr($path, 7);
-            }
-
-            if (str_starts_with($path, 'storage/')) {
-                return asset($path);
-            }
-
-            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
-                return \Illuminate\Support\Facades\Storage::disk('public')->url($path);
-            }
-
-            if (file_exists(public_path($path))) {
-                return asset($path);
-            }
-
-            if (file_exists(public_path('images/' . basename($path)))) {
-                return asset('images/' . basename($path));
-            }
-
-            return $fallback;
+            return getBookImage($path, 'images/featured-book-1.jpg');
         };
     @endphp
 

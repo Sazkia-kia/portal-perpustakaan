@@ -101,29 +101,9 @@
                     @forelse($books as $book)
 
                         @php
-                            $coverUrl = null;
-                            $cover = $book->cover_image;
-
-                            if ($cover) {
-                                if (filter_var($cover, FILTER_VALIDATE_URL)) {
-                                    $coverUrl = $cover;
-                                } elseif (file_exists(public_path($cover))) {
-                                    $coverUrl = asset($cover);
-                                } elseif (file_exists(storage_path('app/public/' . $cover))) {
-                                    $coverUrl = asset('storage/' . $cover);
-                                } elseif (file_exists(public_path('images/' . $cover))) {
-                                    $coverUrl = asset('images/' . $cover);
-                                }
-                            }
-
-                            if (!$coverUrl) {
-                                $fallbackNumber = (($book->id - 1) % 4) + 1;
-                                $fallback = 'images/featured-book-' . $fallbackNumber . '.jpg';
-
-                                if (file_exists(public_path($fallback))) {
-                                    $coverUrl = asset($fallback);
-                                }
-                            }
+                            $fallbackNumber = (($book->id - 1) % 4) + 1;
+                            $fallback = 'images/featured-book-' . $fallbackNumber . '.jpg';
+                            $coverUrl = imageUrl($book->cover_image, $fallback);
                         @endphp
 
                         <tr class="transition hover:bg-stone-50">

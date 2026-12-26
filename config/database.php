@@ -84,6 +84,15 @@ return [
             ]) : [],
         ],
 
+        // Supabase PostgreSQL. Host/username/port/password/sslmode are all
+        // supplied via environment variables so nothing is hard-coded here.
+        //
+        // Supabase connection modes (set DB_HOST + DB_PORT accordingly):
+        //   - Session pooler / direct : DB_PORT=5432
+        //   - Transaction pooler      : DB_PORT=6543  (use with DB_SSLMODE=require)
+        //   - IPv6 direct             : DB_PORT=5432
+        //
+        // Use the values from Supabase Dashboard -> Connect -> Connection string.
         'pgsql' => [
             'driver' => 'pgsql',
             'url' => env('DB_URL'),
@@ -96,6 +105,7 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
             'search_path' => 'public',
+            // Supabase requires TLS: set DB_SSLMODE=require in production.
             'sslmode' => env('DB_SSLMODE', 'prefer'),
         ],
 

@@ -1,0 +1,37 @@
+# Build context exclusions for the Vercel / Docker image build.
+# Keeps secrets and local-only artefacts out of the image.
+
+# VCS / CI
+.git
+.gitignore
+
+# Secrets — never bake credentials into the image
+.env
+.env.*
+!.env.example
+
+# Dependencies (rebuilt inside the image)
+/node_modules
+/vendor
+
+# Build output (rebuilt inside the image)
+/public/build
+/public/hot
+/public/storage
+
+# Local runtime state
+/storage/logs/*.log
+/.phpunit.result.cache
+/*.log
+
+# Not needed at runtime
+/tests
+/docs
+/.codex
+/.cursor
+/.idea
+/.nova
+/.vscode
+/.zed
+.DS_Store
+Thumbs.db

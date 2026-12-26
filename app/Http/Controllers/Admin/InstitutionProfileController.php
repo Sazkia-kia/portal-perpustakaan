@@ -31,10 +31,8 @@ class InstitutionProfileController extends Controller
         ]);
 
         if ($request->hasFile('logo')) {
-            $newPath = $request->file('logo')->store('institution_logos', 'public');
-            if ($profile->logo && Storage::disk('public')->exists($profile->logo)) {
-                Storage::disk('public')->delete($profile->logo);
-            }
+            $newPath = $request->file('logo')->store('institution_logos', config('filesystems.default'));
+            $this->deleteImage($profile->logo);
             $validated['logo'] = $newPath;
         } else {
             unset($validated['logo']);
@@ -44,5 +42,22 @@ class InstitutionProfileController extends Controller
 
         return redirect()->route('admin.institution-profile.edit')
             ->with('success', 'Profil institusi berhasil diperbarui.');
+    }
+
+    /**
+     * Remove the logo from both the local public disk and the configured
+     * default disk (Supabase in production).
+     */
+    private function deleteImage(?string $path): void
+    {
+        if (! $path) {
+            return;
+        }
+
+        foreach (array_unique(['public', config('filesystems.default', 'public')]) as $disk) {
+            if (Storage::disk($disk)->exists($path)) {
+                Storage::disk($disk)->delete($path);
+            }
+        }
     }
 }

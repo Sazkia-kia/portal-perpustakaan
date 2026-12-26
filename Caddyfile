@@ -1,0 +1,32 @@
+# Caddyfile — FrankenPHP / Caddy for Laravel (Portal Perpustakaan Cendekia)
+# Used by the Docker image (copied to /etc/caddy/Caddyfile) and available for
+# local FrankenPHP runs (`frankenphp run` from the project root).
+# Docs: https://frankenphp.dev/docs/laravel/
+
+{
+	# Do not attempt to install a local CA (no auto-HTTPS inside the container).
+	skip_install_trust
+
+	{$CADDY_GLOBAL_OPTIONS}
+
+	frankenphp {
+		{$FRANKENPHP_CONFIG}
+	}
+}
+
+{$CADDY_EXTRA_CONFIG}
+
+# Vercel's Container Runtime routes traffic to port 80 by default.
+:80 {
+	# Document root is the Laravel public/ directory.
+	root * /app/public
+
+	# Compression
+	encode zstd br gzip
+
+	# Serve PHP through the front controller; fall back to index.php for
+	# Laravel's clean URLs (e.g. /books, /admin/dashboard).
+	php_server {
+		try_files {path} index.php
+	}
+}

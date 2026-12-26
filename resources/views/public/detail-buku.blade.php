@@ -217,7 +217,7 @@
         <div class="h-64 w-full bg-gradient-to-b from-classic-navy to-deep-navy flex items-center justify-center">
           <span class="text-3xl text-pure-white font-display">Cover Buku</span>
         </div>
-        <img src="public/images/placeholder-book.jpg" alt="Cover Buku" class="absolute inset-0 w-full h-full object-cover">
+        <img src="{{ asset('images/book-placeholder.svg') }}" alt="Cover Buku" class="absolute inset-0 w-full h-full object-cover">
       </div>
       
       <!-- Book Info -->

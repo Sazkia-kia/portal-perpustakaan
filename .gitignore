@@ -1,27 +1,40 @@
+
 *.log
 .DS_Store
+Thumbs.db
+
+# Environment / Rahasia
 .env
-.env.backup
-.env.production
+.env.*
+!.env.example
+
+# PHP / Laravel
+/vendor
+/auth.json
 .phpactor.json
 .phpunit.result.cache
-/.codex
-/.cursor/
-/.idea
-/.nova
-/.phpunit.cache
-/.vscode
-/.zed
-/auth.json
+.phpunit.cache
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+
+# Node.js
 /node_modules
+
+# Laravel Build
 /public/build
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage
+
+# Storage
 /storage/*.key
 /storage/pail
-/vendor
-_ide_helper.php
-Homestead.json
-Homestead.yaml
-Thumbs.db
+
+# Editor
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.vscode
+/.zed
