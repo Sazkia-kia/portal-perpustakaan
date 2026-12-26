@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal Perpustakaan Cendekia</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-logo">
+        <span>PERPUSTAKAAN</span>Cendekia
+      </div>
+      <div class="navbar-menu" id="navbarMenu">
+        <a href="#hero">Beranda</a>
+        <a href="#about">Tentang</a>
+        <a href="#collection">Koleksi</a>
+        <a href="#news">Berita</a>
+        <a href="#contact">Kontak</a>
+      </div>
+      <div class="navbar-hamburger" id="navbarHamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-container">
+        <div class="hero-content">
+          <h1>Jelajahi Ilmu, Temukan Inspirasi</h1>
+          <p>
+            Selamat datang di Portal Perpustakaan Cendekia, destinasi utama untuk
+            penelitian, pembelajaran, dan inspirasi akademik.
+          </p>
+          <div class="hero-buttons">
+            <a href="#collection" class="btn-primary">Jelajahi Katalog</a>
+            <a href="#request" class="btn-secondary">Usulkan Buku</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="placeholder-image">Gambar perpustakaan modern</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sambutan Kepala Perpustakaan -->
+    <section class="welcome-section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <h2>Sambutan Kepala Perpustakaan</h2>
+        </div>
+        <div class="welcome-content">
+          <p>
+            "Buku adalah jembatan antara masa lalu dan masa depan, antara ilmu
+            dan kebijaksanaan." Terima kasih telah mengunjungi Perpustakaan
+            Cendekia. Kami berkomitmen untuk menyediakan sumber daya terbaik
+            dan fasilitas yang nyaman untuk seluruh mahasiswa dan dosen.
+          </p>
+          <p>
+            Bersama kita, ilmu pengetahuan menjadi lebih terjangkau dan
+            inspiratif untuk semua.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistik Perpustakaan -->
+    <section class="statistics" id="stats">
+      <div class="container">
+        <div class="section-header">
+          <h2>Statistik Perpustakaan</h2>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number" data-target="15000">0</div>
+            <div class="stat-label">Buku Tersedia</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="500">0</div>
+            <div class="stat-label">Judul Buku</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="200">0</div>
+            <div class="stat-label">Anggota</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="50">0</div>
+            <div class="stat-label">Kategori</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Koleksi Buku Pilihan -->
+    <section class="featured-books" id="collection">
+      <div class="container">
+        <div class="section-header">
+          <h2>Koleksi Buku Pilihan</h2>
+        </div>
+        <div class="search-filter">
+          <input
+            type="text"
+            id="bookSearch"
+            placeholder="Cari judul atau penulis buku..."
+            aria-label="Cari buku"
+          />
+          <div class="filter-category">
+            <span>Kategori: <span>Semua</span></span>
+          </div>
+        </div>
+        <div class="books-grid" id="booksGrid">
+          <!-- Buku akan ditambahkan oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Berita Terbaru -->
+    <section class="latest-news" id="news">
+      <div class="container">
+        <div class="section-header">
+          <h2>Berita Terbaru</h2>
+        </div>
+        <div class="news-grid" id="newsGrid">
+          <!-- Berita akan ditambahkan oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Pengumuman -->
+    <section class="announcements" id="request">
+      <div class="container">
+        <div class="section-header">
+          <h2>Pengumuman</h2>
+        </div>
+        <div class="announcements-grid" id="announcementsGrid">
+          <!-- Pengumuman akan ditambahkan oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Visi dan Misi -->
+    <section class="vision-mission" id="vision">
+      <div class="container">
+        <div class="section-header">
+          <h2>Visi dan Misi</h2>
+        </div>
+        <div class="vision-grid">
+          <div class="vision-item">
+            <div class="vision-icon"><span>📖</span></div>
+            <h3>Visi</h3>
+            <p>
+              Menjadi perpustakaan terkemuka yang menyediakan akses ilmu
+              yang egaliter, berkualitas, dan mendukung penelitian ilmiah.
+            </p>
+          </div>
+          <div class="vision-item">
+            <div class="vision-icon"><span>🎯</span></div>
+            <h3>Misi</h3>
+            <p>
+              1. Mengumpulkan dan mengorganisir koleksi buku yang komprehensif.<br />
+              2. Memfasilitasi akses terhadap sumber daya informasi.<br />
+              3. Mendorong literasi dan budaya membaca di kalangan mahasiswa.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program Studi -->
+    <section class="study-programs" id="programs">
+      <div class="container">
+        <div class="section-header">
+          <h2>Program Studi</h2>
+        </div>
+        <div class="programs-grid">
+          <div class="program-item">
+            <span>D3 Teknik Informatika</span>
+          </div>
+          <div class="program-item">
+            <span>S1 Ilmu Komputer</span>
+          </div>
+          <div class="program-item">
+            <span>S1 Sistem Informasi</span>
+          </div>
+          <div class="program-item">
+            <span>S2 Manajemen</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fasilitas -->
+    <section class="facilities" id="facilities">
+      <div class="container">
+        <div class="section-header">
+          <h2>Fasilitas</h2>
+        </div>
+        <div class="facilities-grid">
+          <div class="facility-item">
+            <span>📚</span>
+            <h3>Ruang Baca</h3>
+            <p>
+              Ruang baca nyaman dengan pencahayaan alami dan koneksi Wi-Fi.
+            </p>
+          </div>
+          <div class="facility-item">
+            <span>💻</span>
+            <h3>Komputer Lab</h3>
+            <p>
+              Laboratorium komputer untuk akses database digital dan penelitian.
+            </p>
+          </div>
+          <div class="facility-item">
+            <span>📖</span>
+            <h3>Koleksi Digital</h3>
+            <p>
+              Akses e-book dan jurnal ilmiah online 24/7.
+            </p>
+          </div>
+          <div class="facility-item">
+            <span>☕</span>
+            <h3>Cafe Buku</h3>
+            <p>
+              Tempat santai membaca dengan minuman ringan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-logo">
+            <span>PERPUSTAKAAN</span>Cendekia
+          </div>
+          <p>2024 Portal Perpustakaan Cendekia. Semua hak dilindungi.</p>
+          <div class="footer-links">
+            <a href="#">Beranda</a>
+            <a href="#">Katalog</a>
+            <a href="#">Usulan Buku</a>
+            <a href="#">Berita</a>
+            <a href="#">Kontak</a>
+          </div>
+          <div class="footer-social">
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            Universitas | D3 Teknik Informatika | 2024
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>

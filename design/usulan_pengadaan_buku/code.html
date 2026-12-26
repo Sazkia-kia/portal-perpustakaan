@@ -1,0 +1,372 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usulan Pengadaan Buku — Perpustakaan Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#0F172A',
+        'classic-navy': '#1E3A5F',
+        'muted-blue': '#334E68',
+        'soft-gray': '#E5E7EB',
+        'light-gray': '#F3F4F6',
+        'pure-white': '#FFFFFF',
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E2E8F0',
+        'on-primary-container': '#0F172A',
+        'secondary': '#334E68',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCE5EE',
+        'on-secondary-container': '#0F172A',
+        'tertiary': '#0F172A',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#F3F4F6',
+        'on-tertiary-container': '#0F172A',
+        'surface': '#F3F4F6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F6',
+        'surface-container': '#E5E7EB',
+        'surface-container-high': '#D1D5DB',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#334E68',
+        'outline': '#64748B',
+        'outline-variant': '#E5E7EB',
+        'error': '#991B1B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'success': '#1E3A5F',
+        'on-success': '#FFFFFF',
+        'success-container': '#E2E8F0',
+        'on-success-container': '#0F172A',
+        'warning': '#475569',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#F3F4F6',
+        'on-warning-container': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-gray text-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Deep Navy Navbar -->
+    <header class="sticky top-0 z-40 bg-deep-navy text-pure-white border-b border-classic-navy shadow-sm">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <a href="#" class="flex items-center gap-gutter-sm lg:gap-gutter-md shrink-0">
+          <div class="w-10 h-10 rounded bg-classic-navy border border-muted-blue flex items-center justify-center text-pure-white shrink-0" aria-hidden="true">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+              <path d="M12 6v7"></path>
+              <path d="M9 9.5h6"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md lg:text-title-lg text-pure-white leading-tight">Perpustakaan Cendekia</span>
+            <span class="font-body text-body-sm text-soft-gray">Universitas Cendekia Nusantara</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#" class="font-label text-label-lg text-soft-gray hover:text-pure-white py-1">Beranda</a>
+          <a href="#" class="font-label text-label-lg text-soft-gray hover:text-pure-white py-1">Katalog Buku</a>
+          <a href="#" class="font-label text-label-lg text-soft-gray hover:text-pure-white py-1">Program Studi</a>
+          <a href="#" class="font-label text-label-lg text-soft-gray hover:text-pure-white py-1">Fasilitas</a>
+          <a href="#" class="font-label text-label-lg text-soft-gray hover:text-pure-white py-1">Berita &amp; Pengumuman</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded bg-classic-navy text-pure-white border border-pure-white font-label text-label-lg">Usulkan Buku</a>
+          <button id="usulan-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="usulan-mobile-nav" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded bg-classic-navy border border-muted-blue text-pure-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="usulan-mobile-nav" aria-label="Navigasi Mobile" hidden class="lg:hidden bg-deep-navy border-t border-classic-navy px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="#" class="px-gutter-md py-3 rounded text-soft-gray font-label text-label-lg">Beranda</a>
+          <a href="#" class="px-gutter-md py-3 rounded text-soft-gray font-label text-label-lg">Katalog Buku</a>
+          <a href="#" class="px-gutter-md py-3 rounded bg-classic-navy text-pure-white font-label text-label-lg">Usulkan Buku</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- Page Header -->
+      <section class="bg-classic-navy text-pure-white border-b border-muted-blue">
+        <div class="max-w-4xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl">
+          <h1 class="font-display text-display-lg-mobile lg:text-headline-lg text-pure-white">Usulan Pengadaan Buku</h1>
+          <p class="font-body text-body-md lg:text-body-lg text-soft-gray mt-gutter-xs max-w-prose">
+            Sampaikan rekomendasi buku teks, monograf, atau referensi ilmiah baru untuk melengkapi koleksi Perpustakaan Cendekia.
+          </p>
+        </div>
+      </section>
+
+      <!-- Form Section -->
+      <section class="max-w-4xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg lg:py-gutter-xl">
+        <!-- Success Notification (toggled on valid submit) -->
+        <div id="usulan-success" hidden role="status" class="mb-gutter-lg bg-success-container border border-classic-navy text-on-success-container rounded-md p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-classic-navy shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+          <div class="flex flex-col gap-1">
+            <p class="font-title text-title-md text-on-surface">Usulan Pengadaan Buku Berhasil Dikirim</p>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Terima kasih. Usulan Anda telah tercatat dengan status <strong>Menunggu</strong> dan akan ditinjau oleh tim pengadaan koleksi Perpustakaan Cendekia.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-pure-white border border-soft-gray rounded-md p-gutter-md sm:p-gutter-lg lg:p-gutter-xl shadow-sm">
+          <div class="border-b border-soft-gray pb-gutter-md mb-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Formulir Pengajuan Koleksi Baru</h2>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1">
+                Kolom bertanda <span class="text-error font-label" aria-hidden="true">*</span><span class="sr-only">bintang</span> wajib diisi dengan lengkap dan benar.
+              </p>
+            </div>
+            <span class="inline-flex items-center self-start px-3 py-1 rounded-full bg-light-gray border border-soft-gray font-label text-label-sm text-secondary">
+              Mahasiswa &amp; Dosen
+            </span>
+          </div>
+
+          <form id="usulan-form" novalidate class="flex flex-col gap-gutter-lg">
+            <!-- Data Pengusul -->
+            <fieldset class="flex flex-col gap-gutter-md">
+              <legend class="font-title text-title-md text-on-surface mb-1">Identitas Pengusul</legend>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="nama-lengkap" class="font-label text-label-md text-on-surface">
+                    Nama Lengkap <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <input id="nama-lengkap" name="nama_lengkap" type="text" required placeholder="Contoh: Nadia Kusumawardhani" aria-describedby="err-nama-lengkap" class="w-full px-3.5 py-2.5 min-h-[44px] rounded border border-soft-gray bg-pure-white font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+                  <p id="err-nama-lengkap" hidden class="font-body text-body-sm text-error flex items-center gap-1">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">error</span>
+                    <span>Nama lengkap wajib diisi.</span>
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="nim" class="font-label text-label-md text-on-surface">
+                    NIM / Nomor Induk <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <input id="nim" name="nim" type="text" required inputmode="numeric" placeholder="Contoh: 20231040215" aria-describedby="err-nim" class="w-full px-3.5 py-2.5 min-h-[44px] rounded border border-soft-gray bg-pure-white font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary tabular-nums">
+                  <p id="err-nim" hidden class="font-body text-body-sm text-error flex items-center gap-1">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">error</span>
+                    <span>NIM atau nomor induk wajib diisi (minimal 6 karakter).</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="email" class="font-label text-label-md text-on-surface">
+                  Email Institusi <span class="text-error" aria-hidden="true">*</span>
+                </label>
+                <input id="email" name="email" type="email" required placeholder="nama@cendekia.ac.id" aria-describedby="err-email" class="w-full px-3.5 py-2.5 min-h-[44px] rounded border border-soft-gray bg-pure-white font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+                <p id="err-email" hidden class="font-body text-body-sm text-error flex items-center gap-1">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">error</span>
+                  <span>Masukkan alamat email yang valid (contoh: nama@cendekia.ac.id).</span>
+                </p>
+              </div>
+            </fieldset>
+
+            <hr class="border-soft-gray">
+
+            <!-- Data Buku -->
+            <fieldset class="flex flex-col gap-gutter-md">
+              <legend class="font-title text-title-md text-on-surface mb-1">Informasi Buku yang Diusulkan</legend>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="judul-buku" class="font-label text-label-md text-on-surface">
+                  Judul Buku <span class="text-error" aria-hidden="true">*</span>
+                </label>
+                <input id="judul-buku" name="judul_buku" type="text" required placeholder="Masukkan judul lengkap buku termasuk edisi bila ada" aria-describedby="err-judul-buku" class="w-full px-3.5 py-2.5 min-h-[44px] rounded border border-soft-gray bg-pure-white font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+                <p id="err-judul-buku" hidden class="font-body text-body-sm text-error flex items-center gap-1">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">error</span>
+                  <span>Judul buku wajib diisi.</span>
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="penulis" class="font-label text-label-md text-on-surface">
+                    Penulis <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <input id="penulis" name="penulis" type="text" required placeholder="Nama pengarang utama" aria-describedby="err-penulis" class="w-full px-3.5 py-2.5 min-h-[44px] rounded border border-soft-gray bg-pure-white font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+                  <p id="err-penulis" hidden class="font-body text-body-sm text-error flex items-center gap-1">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">error</span>
+                    <span>Nama penulis wajib diisi.</span>
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="penerbit" class="font-label text-label-md text-on-surface">
+                    Penerbit <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <input id="penerbit" name="penerbit" type="text" required placeholder="Contoh: Penerbit Cendekia Press" aria-describedby="err-penerbit" class="w-full px-3.5 py-2.5 min-h-[44px] rounded border border-soft-gray bg-pure-white font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+                  <p id="err-penerbit" hidden class="font-body text-body-sm text-error flex items-center gap-1">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">error</span>
+                    <span>Nama penerbit wajib diisi.</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="alasan-pengajuan" class="font-label text-label-md text-on-surface">
+                  Alasan Pengajuan <span class="text-error" aria-hidden="true">*</span>
+                </label>
+                <textarea id="alasan-pengajuan" name="alasan_pengajuan" rows="4" required placeholder="Jelaskan relevansi buku dengan mata kuliah, penelitian, atau kebutuhan referensi akademik..." aria-describedby="err-alasan-pengajuan" class="w-full px-3.5 py-2.5 rounded border border-soft-gray bg-pure-white font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary"></textarea>
+                <p id="err-alasan-pengajuan" hidden class="font-body text-body-sm text-error flex items-center gap-1">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">error</span>
+                  <span>Alasan pengajuan wajib diisi agar tim pengadaan dapat meninjau urgensi koleksi.</span>
+                </p>
+              </div>
+            </fieldset>
+
+            <div class="pt-gutter-md border-t border-soft-gray flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-gutter-sm">
+              <button type="reset" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 min-h-[48px] rounded border border-soft-gray bg-pure-white text-on-surface font-label text-label-lg hover:bg-light-gray transition-colors duration-state-change">
+                Atur Ulang
+              </button>
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] rounded bg-classic-navy text-pure-white font-label text-label-lg hover:bg-deep-navy transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                <span>Kirim Usulan Buku</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Deep Navy Footer -->
+    <footer class="bg-deep-navy text-pure-white border-t border-classic-navy">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-gutter-md">
+          <div>
+            <p class="font-headline text-title-lg text-pure-white">Perpustakaan Cendekia</p>
+            <p class="font-body text-body-sm text-soft-gray mt-1">Jl. Pendidikan Tinggi No. 45, Kampus Terpadu Cendekia</p>
+          </div>
+          <p class="font-body text-body-sm text-soft-gray">© 2026 Perpustakaan Cendekia — Universitas Cendekia Nusantara</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('usulan-menu-btn');
+    const mobileNav = document.getElementById('usulan-mobile-nav');
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', () => {
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!expanded));
+        mobileNav.hidden = expanded;
+      });
+    }
+
+    const form = document.getElementById('usulan-form');
+    const successBanner = document.getElementById('usulan-success');
+    const fields = [
+      { id: 'nama-lengkap', err: 'err-nama-lengkap', check: (v) => v.trim().length > 0 },
+      { id: 'nim', err: 'err-nim', check: (v) => v.trim().length >= 6 },
+      { id: 'email', err: 'err-email', check: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+      { id: 'judul-buku', err: 'err-judul-buku', check: (v) => v.trim().length > 0 },
+      { id: 'penulis', err: 'err-penulis', check: (v) => v.trim().length > 0 },
+      { id: 'penerbit', err: 'err-penerbit', check: (v) => v.trim().length > 0 },
+      { id: 'alasan-pengajuan', err: 'err-alasan-pengajuan', check: (v) => v.trim().length > 0 }
+    ];
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let allValid = true;
+        fields.forEach(({ id, err, check }) => {
+          const input = document.getElementById(id);
+          const errEl = document.getElementById(err);
+          const valid = input && check(input.value);
+          if (errEl) errEl.hidden = valid;
+          if (input) {
+            input.setAttribute('aria-invalid', String(!valid));
+            input.classList.toggle('border-error', !valid);
+            input.classList.toggle('border-soft-gray', valid);
+          }
+          if (!valid) allValid = false;
+        });
+
+        if (allValid && successBanner) {
+          successBanner.hidden = false;
+          successBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else if (successBanner) {
+          successBanner.hidden = true;
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda Mobile — Portal Perpustakaan Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#0F172A',
+        'classic-navy': '#1E3A5F',
+        'muted-blue': '#334E68',
+        'soft-gray': '#E5E7EB',
+        'light-gray': '#F3F4F6',
+        'pure-white': '#FFFFFF',
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E2E8F0',
+        'on-primary-container': '#0F172A',
+        'secondary': '#334E68',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCE5EE',
+        'on-secondary-container': '#0F172A',
+        'tertiary': '#0F172A',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#F3F4F6',
+        'on-tertiary-container': '#0F172A',
+        'surface': '#F3F4F6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F6',
+        'surface-container': '#E5E7EB',
+        'surface-container-high': '#D1D5DB',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#334E68',
+        'outline': '#64748B',
+        'outline-variant': '#E5E7EB',
+        'error': '#991B1B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'success': '#1E3A5F',
+        'on-success': '#FFFFFF',
+        'success-container': '#E2E8F0',
+        'on-success-container': '#0F172A',
+        'warning': '#475569',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#F3F4F6',
+        'on-warning-container': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-pure-white text-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Sticky Deep Navy Navbar -->
+    <header class="sticky top-0 z-40 bg-deep-navy text-pure-white border-b border-classic-navy shadow-sm">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#" class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded bg-classic-navy border border-muted-blue flex items-center justify-center text-pure-white shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+              <path d="M12 6v7"></path>
+              <path d="M9 9.5h6"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-pure-white leading-tight truncate">Perpustakaan Cendekia</span>
+            <span class="font-body text-body-sm text-soft-gray truncate">Universitas Cendekia Nusantara</span>
+          </div>
+        </a>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-hamburger-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu-panel" class="inline-flex items-center justify-center w-11 h-11 rounded bg-classic-navy border border-muted-blue text-pure-white hover:bg-muted-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white transition-colors duration-state-change shrink-0">
+          <span id="hamburger-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Expandable Mobile Hamburger Menu -->
+      <nav id="mobile-menu-panel" aria-label="Menu Navigasi Mobile" hidden class="bg-deep-navy border-t border-classic-navy px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="#" class="px-gutter-md py-3 rounded bg-classic-navy text-pure-white font-label text-label-lg">Beranda</a>
+          <a href="#koleksi" class="px-gutter-md py-3 rounded text-soft-gray hover:bg-classic-navy hover:text-pure-white font-label text-label-lg">Katalog Buku</a>
+          <a href="#usulan" class="px-gutter-md py-3 rounded text-soft-gray hover:bg-classic-navy hover:text-pure-white font-label text-label-lg">Usulkan Buku</a>
+          <a href="#berita" class="px-gutter-md py-3 rounded text-soft-gray hover:bg-classic-navy hover:text-pure-white font-label text-label-lg">Berita &amp; Pengumuman</a>
+          <a href="#kontak" class="px-gutter-md py-3 rounded text-soft-gray hover:bg-classic-navy hover:text-pure-white font-label text-label-lg">Informasi &amp; Kontak</a>
+          <div class="pt-gutter-sm mt-gutter-xs border-t border-classic-navy">
+            <a href="#admin" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[44px] rounded border border-muted-blue text-pure-white font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+              <span>Portal Admin</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Mobile-Friendly Classic Navy Hero -->
+      <section class="relative bg-classic-navy overflow-hidden">
+        <div class="absolute inset-0">
+          <img src="images/image_1.png" alt="Ruang baca modern Perpustakaan Cendekia" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-classic-navy/85"></div>
+        </div>
+
+        <div class="relative px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-pure-white text-balance">Jelajahi Ilmu, Temukan Inspirasi</h1>
+
+          <p class="font-body text-body-md text-soft-gray text-pretty">
+            Akses puluhan ribu koleksi buku cetak, jurnal internasional terindeks, dan ruang studi Universitas Cendekia Nusantara.
+          </p>
+
+          <!-- Search Field -->
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex flex-col gap-gutter-xs bg-pure-white border border-soft-gray rounded-md p-1.5 shadow-sm">
+            <div class="flex items-center">
+              <span class="material-symbols-outlined text-muted-blue pl-2.5 pr-1.5 text-title-lg shrink-0" aria-hidden="true">search</span>
+              <input id="mobile-search-input" type="search" aria-label="Cari koleksi buku" placeholder="Cari judul buku atau penulis..." class="w-full min-w-0 border-0 bg-transparent font-body text-body-md text-deep-navy placeholder:text-muted-blue focus:ring-0 py-2.5 px-1.5">
+            </div>
+            <button type="submit" aria-label="Cari Koleksi" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[44px] rounded bg-classic-navy text-pure-white font-label text-label-lg hover:bg-deep-navy transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Cari Koleksi</span>
+            </button>
+          </form>
+
+          <!-- Mobile Primary CTA Stack -->
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <a href="#koleksi" class="inline-flex items-center justify-center gap-1.5 px-3 py-3 min-h-[44px] rounded bg-deep-navy text-pure-white border border-muted-blue font-label text-label-md text-center">
+              <span>Jelajahi Katalog</span>
+            </a>
+            <a href="#usulan" class="inline-flex items-center justify-center gap-1.5 px-3 py-3 min-h-[44px] rounded bg-pure-white text-deep-navy font-label text-label-md text-center">
+              <span>Usulkan Buku</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Stats 2x2 Grid -->
+      <section aria-label="Statistik Perpustakaan" class="bg-pure-white border-b border-soft-gray px-gutter-md py-gutter-lg">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-md rounded-md bg-light-gray border border-soft-gray flex flex-col gap-1">
+            <span class="font-headline text-headline-sm text-primary tabular-nums">48.250</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Buku Cetak</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-light-gray border border-soft-gray flex flex-col gap-1">
+            <span class="font-headline text-headline-sm text-primary tabular-nums">14.800</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Jurnal Digital</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-light-gray border border-soft-gray flex flex-col gap-1">
+            <span class="font-headline text-headline-sm text-primary tabular-nums">12.400</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Anggota Aktif</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-light-gray border border-soft-gray flex flex-col gap-1">
+            <span class="font-headline text-headline-sm text-primary tabular-nums">320</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Kursi Baca</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Books -->
+      <section id="koleksi" class="bg-light-gray border-b border-soft-gray px-gutter-md py-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface">Koleksi Unggulan</h2>
+          <a href="#" class="font-label text-label-md text-primary">Semua</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Book Card 1 -->
+          <article class="bg-pure-white border border-soft-gray rounded-md p-gutter-md flex gap-gutter-md items-start shadow-sm">
+            <img src="images/image_2.png" alt="Sampul Arsitektur Pengetahuan Nusantara" class="w-20 h-28 object-cover rounded-sm border border-soft-gray shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-secondary">Humaniora &amp; Sejarah</span>
+              <h3 class="font-title text-title-md text-on-surface">Arsitektur Pengetahuan Nusantara</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Dr. Hendra Wijaya, M.Hum.</p>
+              <div class="pt-1 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Tersedia</span>
+                <a href="#" class="font-label text-label-md text-primary py-1">Detail</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Book Card 2 -->
+          <article class="bg-pure-white border border-soft-gray rounded-md p-gutter-md flex gap-gutter-md items-start shadow-sm">
+            <img src="images/image_3.png" alt="Sampul Pembelajaran Mesin Terapan" class="w-20 h-28 object-cover rounded-sm border border-soft-gray shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-secondary">Ilmu Komputer</span>
+              <h3 class="font-title text-title-md text-on-surface">Pembelajaran Mesin Terapan</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Prof. Ir. Bambang Setiawan</p>
+              <div class="pt-1 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Tersedia</span>
+                <a href="#" class="font-label text-label-md text-primary py-1">Detail</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Book Card 3 -->
+          <article class="bg-pure-white border border-soft-gray rounded-md p-gutter-md flex gap-gutter-md items-start shadow-sm">
+            <img src="images/image_4.png" alt="Sampul Hukum Tata Negara Modern" class="w-20 h-28 object-cover rounded-sm border border-soft-gray shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-secondary">Ilmu Hukum</span>
+              <h3 class="font-title text-title-md text-on-surface">Hukum Tata Negara Modern</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Dr. Siti Aminah Pratama</p>
+              <div class="pt-1 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Dipinjam</span>
+                <a href="#" class="font-label text-label-md text-primary py-1">Detail</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- News & Announcements -->
+      <section id="berita" class="bg-pure-white px-gutter-md py-gutter-xl flex flex-col gap-gutter-lg">
+        <div>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface mb-gutter-md">Berita &amp; Pengumuman</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <article class="p-gutter-md rounded-md bg-light-gray border border-soft-gray flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-on-surface-variant">26 Desember 2026</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Penting</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface">Penyesuaian Jam Layanan Akhir Tahun 2026</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Layanan fisik tutup pada 31 Des 2026 – 1 Jan 2027. Akses e-journal tetap aktif 24 jam.</p>
+            </article>
+
+            <article class="p-gutter-md rounded-md bg-light-gray border border-soft-gray flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant">24 Desember 2026</span>
+              <h3 class="font-title text-title-md text-on-surface">Workshop Penulisan Karya Ilmiah Zotero</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Pelatihan manajemen referensi dan sitasi bagi mahasiswa tingkat akhir.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Book Request CTA -->
+        <div id="usulan" class="rounded-lg bg-classic-navy text-pure-white p-gutter-lg flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-headline-sm text-pure-white">Usulkan Pengadaan Buku</h3>
+          <p class="font-body text-body-sm text-soft-gray">Belum menemukan referensi yang Anda cari? Ajukan usulan koleksi baru untuk semester depan.</p>
+          <a href="#" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[44px] rounded bg-pure-white text-deep-navy font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">post_add</span>
+            <span>Ajukan Usulan Buku</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Responsive Deep Navy Footer -->
+    <footer id="kontak" class="bg-deep-navy text-pure-white px-gutter-md py-gutter-xl">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-title-lg text-pure-white">Perpustakaan Cendekia</span>
+          <p class="font-body text-body-sm text-soft-gray">Jl. Cendekia Raya No. 18, Depok · (021) 786-4520</p>
+          <p class="font-body text-body-sm text-soft-gray">perpustakaan@cendekia.ac.id</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md pt-gutter-md border-t border-classic-navy">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-pure-white">Layanan</span>
+            <a href="#koleksi" class="font-body text-body-sm text-soft-gray py-1">Katalog Buku</a>
+            <a href="#usulan" class="font-body text-body-sm text-soft-gray py-1">Usulan Buku</a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-pure-white">Digital</span>
+            <a href="#" class="font-body text-body-sm text-soft-gray py-1">Portal E-Journal</a>
+            <a href="#" class="font-body text-body-sm text-soft-gray py-1">Repositori Skripsi</a>
+          </div>
+        </div>
+
+        <p class="font-body text-body-sm text-soft-gray pt-gutter-md border-t border-classic-navy">
+          © 2026 UPT Perpustakaan Cendekia
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-hamburger-btn');
+      var menu = document.getElementById('mobile-menu-panel');
+      var icon = document.getElementById('hamburger-icon');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          var isHidden = menu.hasAttribute('hidden');
+          if (isHidden) {
+            menu.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+            if (icon) icon.textContent = 'close';
+          } else {
+            menu.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+            if (icon) icon.textContent = 'menu';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

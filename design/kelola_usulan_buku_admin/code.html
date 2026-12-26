@@ -1,0 +1,441 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Usulan Buku — Admin Perpustakaan Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#0F172A',
+        'classic-navy': '#1E3A5F',
+        'muted-blue': '#334E68',
+        'soft-gray': '#E5E7EB',
+        'light-gray': '#F3F4F6',
+        'pure-white': '#FFFFFF',
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E2E8F0',
+        'on-primary-container': '#0F172A',
+        'secondary': '#334E68',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCE5EE',
+        'on-secondary-container': '#0F172A',
+        'tertiary': '#0F172A',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#F3F4F6',
+        'on-tertiary-container': '#0F172A',
+        'surface': '#F3F4F6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F6',
+        'surface-container': '#E5E7EB',
+        'surface-container-high': '#D1D5DB',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#334E68',
+        'outline': '#64748B',
+        'outline-variant': '#E5E7EB',
+        'error': '#991B1B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'success': '#1E3A5F',
+        'on-success': '#FFFFFF',
+        'success-container': '#E2E8F0',
+        'on-success-container': '#0F172A',
+        'warning': '#475569',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#F3F4F6',
+        'on-warning-container': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-gray text-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="ku-backdrop" hidden class="fixed inset-0 z-40 bg-deep-navy/60 lg:hidden"></div>
+
+    <!-- Collapsible Deep Navy Sidebar (11 PRD items) -->
+    <aside id="ku-sidebar" aria-label="Navigasi Panel Admin" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full lg:translate-x-0 lg:static lg:flex lg:flex-col min-h-[1024px] bg-deep-navy text-pure-white border-r border-classic-navy transition-transform duration-state-change shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-gutter-lg border-b border-classic-navy flex items-center justify-between gap-gutter-sm shrink-0">
+        <a href="#" class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-classic-navy border border-muted-blue flex items-center justify-center text-pure-white shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+              <path d="M12 6v7"></path>
+              <path d="M9 9.5h6"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-pure-white leading-tight">Perpustakaan Cendekia</span>
+            <span class="font-body text-label-sm text-soft-gray">Panel Administrasi</span>
+          </div>
+        </a>
+        <button id="ku-close-btn" type="button" aria-label="Tutup menu samping" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded text-pure-white hover:bg-classic-navy">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-1 overflow-y-auto">
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded text-soft-gray hover:bg-classic-navy/60 hover:text-pure-white font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded text-soft-gray hover:bg-classic-navy/60 hover:text-pure-white font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+          <span>Profil Institusi</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded text-soft-gray hover:bg-classic-navy/60 hover:text-pure-white font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">record_voice_over</span>
+          <span>Sambutan</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded text-soft-gray hover:bg-classic-navy/60 hover:text-pure-white font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">flag</span>
+          <span>Visi dan Misi</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded text-soft-gray hover:bg-classic-navy/60 hover:text-pure-white font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+          <span>Program Studi</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded text-soft-gray hover:bg-classic-navy/60 hover:text-pure-white font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+          <span>Fasilitas</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded text-soft-gray hover:bg-classic-navy/60 hover:text-pure-white font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+          <span>Berita</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded text-soft-gray hover:bg-classic-navy/60 hover:text-pure-white font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+          <span>Pengumuman</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded text-soft-gray hover:bg-classic-navy/60 hover:text-pure-white font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          <span>Katalog Buku</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded bg-classic-navy text-pure-white font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment</span>
+          <span>Usulan Buku</span>
+        </a>
+      </nav>
+
+      <div class="p-gutter-md border-t border-classic-navy">
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded text-soft-gray hover:bg-classic-navy/60 hover:text-pure-white font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-20 bg-pure-white border-b border-soft-gray px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="ku-open-btn" type="button" aria-label="Buka menu navigasi admin" aria-controls="ku-sidebar" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-soft-gray bg-pure-white text-on-surface hover:bg-light-gray">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <h1 class="font-headline text-title-lg lg:text-headline-sm text-on-surface">Kelola Usulan Buku</h1>
+            <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">Tinjau, ubah status, dan kelola pengajuan pengadaan koleksi</p>
+          </div>
+        </div>
+
+        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-light-gray border border-soft-gray font-label text-label-sm text-secondary shrink-0">
+          18 Menunggu Tinjauan
+        </span>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Search & Status Filter -->
+        <section class="bg-pure-white border border-soft-gray rounded-md p-gutter-md shadow-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <div class="md:col-span-6 flex flex-col gap-gutter-xs">
+            <label for="ku-search" class="font-label text-label-md text-on-surface">Cari Pengusul atau Judul Buku</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-muted-blue absolute left-3 text-title-lg" aria-hidden="true">search</span>
+              <input id="ku-search" type="search" placeholder="Nama pengusul, NIM, atau judul buku..." class="w-full pl-10 pr-4 py-2.5 min-h-[44px] rounded border border-soft-gray bg-pure-white font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+            </div>
+          </div>
+          <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+            <label for="ku-status" class="font-label text-label-md text-on-surface">Filter Status</label>
+            <select id="ku-status" class="w-full px-3 py-2.5 min-h-[44px] rounded border border-soft-gray bg-pure-white font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option value="all">Semua Status</option>
+              <option value="Menunggu">Menunggu</option>
+              <option value="Disetujui">Disetujui</option>
+              <option value="Ditolak">Ditolak</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <button type="button" class="w-full inline-flex items-center justify-center px-4 py-2.5 min-h-[44px] rounded bg-classic-navy text-pure-white font-label text-label-lg hover:bg-deep-navy transition-colors duration-state-change">
+              Terapkan
+            </button>
+          </div>
+        </section>
+
+        <!-- Requests Table (Desktop) & Stacked Cards (Mobile 360px) -->
+        <section class="bg-pure-white border border-soft-gray rounded-md shadow-sm overflow-hidden">
+          <div class="hidden lg:block overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-gray border-b border-soft-gray">
+                <tr>
+                  <th class="px-gutter-md py-3.5 font-label text-label-md text-on-surface">Pengusul</th>
+                  <th class="px-gutter-md py-3.5 font-label text-label-md text-on-surface">Judul &amp; Penulis</th>
+                  <th class="px-gutter-md py-3.5 font-label text-label-md text-on-surface">Tanggal</th>
+                  <th class="px-gutter-md py-3.5 font-label text-label-md text-on-surface">Status</th>
+                  <th class="px-gutter-md py-3.5 font-label text-label-md text-on-surface text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-soft-gray">
+                <tr>
+                  <td class="px-gutter-md py-3.5">
+                    <p class="font-label text-label-md text-on-surface">Nadia Kusumawardhani</p>
+                    <p class="font-body text-body-sm text-on-surface-variant tabular-nums">NIM: 20231040215</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">nadia.k@cendekia.ac.id</p>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <p class="font-title text-title-md text-on-surface">Metode Penelitian Kualitatif Modern</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Prof. Dr. Sugiyono</p>
+                  </td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums">24 Des 2026</td>
+                  <td class="px-gutter-md py-3.5">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-warning-container border border-soft-gray text-on-warning-container font-label text-label-sm">Menunggu</span>
+                  </td>
+                  <td class="px-gutter-md py-3.5 text-right">
+                    <div class="inline-flex items-center justify-end gap-2">
+                      <a href="#" class="inline-flex items-center justify-center px-3 py-2 min-h-[40px] rounded bg-classic-navy text-pure-white font-label text-label-sm hover:bg-deep-navy">Detail</a>
+                      <a href="#" class="inline-flex items-center justify-center px-3 py-2 min-h-[40px] rounded border border-soft-gray bg-pure-white text-on-surface font-label text-label-sm hover:bg-light-gray">Edit</a>
+                      <button type="button" data-delete-req="Metode Penelitian Kualitatif Modern" class="js-delete-req inline-flex items-center justify-center px-3 py-2 min-h-[40px] rounded border border-error bg-pure-white text-error font-label text-label-sm hover:bg-error-container">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="px-gutter-md py-3.5">
+                    <p class="font-label text-label-md text-on-surface">Bagus Prasetyo</p>
+                    <p class="font-body text-body-sm text-on-surface-variant tabular-nums">NIM: 20221010089</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">bagus.p@cendekia.ac.id</p>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <p class="font-title text-title-md text-on-surface">Rekayasa Sistem Terdistribusi</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Martin Kleppmann</p>
+                  </td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums">22 Des 2026</td>
+                  <td class="px-gutter-md py-3.5">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Disetujui</span>
+                  </td>
+                  <td class="px-gutter-md py-3.5 text-right">
+                    <div class="inline-flex items-center justify-end gap-2">
+                      <a href="#" class="inline-flex items-center justify-center px-3 py-2 min-h-[40px] rounded bg-classic-navy text-pure-white font-label text-label-sm hover:bg-deep-navy">Detail</a>
+                      <a href="#" class="inline-flex items-center justify-center px-3 py-2 min-h-[40px] rounded border border-soft-gray bg-pure-white text-on-surface font-label text-label-sm hover:bg-light-gray">Edit</a>
+                      <button type="button" data-delete-req="Rekayasa Sistem Terdistribusi" class="js-delete-req inline-flex items-center justify-center px-3 py-2 min-h-[40px] rounded border border-error bg-pure-white text-error font-label text-label-sm hover:bg-error-container">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="px-gutter-md py-3.5">
+                    <p class="font-label text-label-md text-on-surface">Siti Rahmawati</p>
+                    <p class="font-body text-body-sm text-on-surface-variant tabular-nums">NIM: 20241030112</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">siti.r@cendekia.ac.id</p>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <p class="font-title text-title-md text-on-surface">Hukum Tata Negara Kontemporer</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Prof. Jimly Asshiddiqie</p>
+                  </td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums">20 Des 2026</td>
+                  <td class="px-gutter-md py-3.5">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Ditolak</span>
+                  </td>
+                  <td class="px-gutter-md py-3.5 text-right">
+                    <div class="inline-flex items-center justify-end gap-2">
+                      <a href="#" class="inline-flex items-center justify-center px-3 py-2 min-h-[40px] rounded bg-classic-navy text-pure-white font-label text-label-sm hover:bg-deep-navy">Detail</a>
+                      <a href="#" class="inline-flex items-center justify-center px-3 py-2 min-h-[40px] rounded border border-soft-gray bg-pure-white text-on-surface font-label text-label-sm hover:bg-light-gray">Edit</a>
+                      <button type="button" data-delete-req="Hukum Tata Negara Kontemporer" class="js-delete-req inline-flex items-center justify-center px-3 py-2 min-h-[40px] rounded border border-error bg-pure-white text-error font-label text-label-sm hover:bg-error-container">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mobile & Tablet Stacked Cards (360px safe) -->
+          <div class="lg:hidden divide-y divide-soft-gray">
+            <article class="p-gutter-md flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h2 class="font-title text-title-md text-on-surface">Metode Penelitian Kualitatif Modern</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">Prof. Dr. Sugiyono</p>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-warning-container border border-soft-gray text-on-warning-container font-label text-label-sm shrink-0">Menunggu</span>
+              </div>
+              <div class="bg-light-gray rounded p-3 flex flex-col gap-0.5 font-body text-body-sm text-on-surface-variant">
+                <p><strong class="text-on-surface">Nadia Kusumawardhani</strong> (NIM: 20231040215)</p>
+                <p>nadia.k@cendekia.ac.id • 24 Des 2026</p>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <a href="#" class="inline-flex items-center justify-center px-2 py-2.5 min-h-[44px] rounded bg-classic-navy text-pure-white font-label text-label-sm">Detail</a>
+                <a href="#" class="inline-flex items-center justify-center px-2 py-2.5 min-h-[44px] rounded border border-soft-gray bg-pure-white text-on-surface font-label text-label-sm">Edit</a>
+                <button type="button" data-delete-req="Metode Penelitian Kualitatif Modern" class="js-delete-req inline-flex items-center justify-center px-2 py-2.5 min-h-[44px] rounded border border-error bg-pure-white text-error font-label text-label-sm">Hapus</button>
+              </div>
+            </article>
+
+            <article class="p-gutter-md flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h2 class="font-title text-title-md text-on-surface">Rekayasa Sistem Terdistribusi</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">Martin Kleppmann</p>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Disetujui</span>
+              </div>
+              <div class="bg-light-gray rounded p-3 flex flex-col gap-0.5 font-body text-body-sm text-on-surface-variant">
+                <p><strong class="text-on-surface">Bagus Prasetyo</strong> (NIM: 20221010089)</p>
+                <p>bagus.p@cendekia.ac.id • 22 Des 2026</p>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <a href="#" class="inline-flex items-center justify-center px-2 py-2.5 min-h-[44px] rounded bg-classic-navy text-pure-white font-label text-label-sm">Detail</a>
+                <a href="#" class="inline-flex items-center justify-center px-2 py-2.5 min-h-[44px] rounded border border-soft-gray bg-pure-white text-on-surface font-label text-label-sm">Edit</a>
+                <button type="button" data-delete-req="Rekayasa Sistem Terdistribusi" class="js-delete-req inline-flex items-center justify-center px-2 py-2.5 min-h-[44px] rounded border border-error bg-pure-white text-error font-label text-label-sm">Hapus</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Pagination -->
+          <div class="px-gutter-md py-gutter-md border-t border-soft-gray flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+            <p class="font-body text-body-sm text-on-surface-variant">Menampilkan 1–3 dari 148 usulan</p>
+            <nav aria-label="Paginasi Usulan Buku" class="inline-flex items-center gap-1">
+              <button type="button" class="px-3 py-2 min-h-[40px] rounded border border-soft-gray bg-pure-white text-on-surface font-label text-label-sm hover:bg-light-gray">Sebelumnya</button>
+              <button type="button" aria-current="page" class="px-3.5 py-2 min-h-[40px] rounded bg-classic-navy text-pure-white font-label text-label-sm tabular-nums">1</button>
+              <button type="button" class="px-3.5 py-2 min-h-[40px] rounded border border-soft-gray bg-pure-white text-on-surface font-label text-label-sm tabular-nums hover:bg-light-gray">2</button>
+              <button type="button" class="px-3 py-2 min-h-[40px] rounded border border-soft-gray bg-pure-white text-on-surface font-label text-label-sm hover:bg-light-gray">Berikutnya</button>
+            </nav>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Dialog -->
+  <div id="ku-delete-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="ku-dialog-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-deep-navy/60">
+    <div class="w-full max-w-md bg-pure-white border border-soft-gray rounded-md shadow-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-title-lg">warning</span>
+        </div>
+        <div>
+          <h2 id="ku-dialog-title" class="font-headline text-title-lg text-on-surface">Hapus Usulan Buku</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mt-1">
+            Apakah Anda yakin ingin menghapus usulan untuk <strong id="ku-dialog-req-name" class="text-on-surface">judul ini</strong>? Data usulan yang dihapus tidak dapat dipulihkan.
+          </p>
+        </div>
+      </div>
+      <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2 border-t border-soft-gray">
+        <button id="ku-cancel-delete" type="button" class="w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded border border-soft-gray bg-pure-white text-on-surface font-label text-label-md hover:bg-light-gray">
+          Batal
+        </button>
+        <button id="ku-confirm-delete" type="button" class="w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded bg-error text-pure-white font-label text-label-md hover:opacity-90">
+          Ya, Hapus Usulan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('ku-sidebar');
+    const backdrop = document.getElementById('ku-backdrop');
+    const openBtn = document.getElementById('ku-open-btn');
+    const closeBtn = document.getElementById('ku-close-btn');
+
+    function setSidebarOpen(open) {
+      if (!sidebar || !backdrop || !openBtn) return;
+      sidebar.classList.toggle('-translate-x-full', !open);
+      backdrop.hidden = !open;
+      openBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    if (openBtn) openBtn.addEventListener('click', () => setSidebarOpen(true));
+    if (closeBtn) closeBtn.addEventListener('click', () => setSidebarOpen(false));
+    if (backdrop) backdrop.addEventListener('click', () => setSidebarOpen(false));
+
+    const dialog = document.getElementById('ku-delete-dialog');
+    const reqNameEl = document.getElementById('ku-dialog-req-name');
+    const cancelDelete = document.getElementById('ku-cancel-delete');
+    const confirmDelete = document.getElementById('ku-confirm-delete');
+
+    document.querySelectorAll('.js-delete-req').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (reqNameEl) reqNameEl.textContent = btn.getAttribute('data-delete-req') || 'usulan ini';
+        if (dialog) dialog.hidden = false;
+      });
+    });
+
+    if (cancelDelete && dialog) cancelDelete.addEventListener('click', () => { dialog.hidden = true; });
+    if (confirmDelete && dialog) confirmDelete.addEventListener('click', () => { dialog.hidden = true; });
+  </script>
+
+
+</body></html>
