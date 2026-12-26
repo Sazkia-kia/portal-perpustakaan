@@ -1,0 +1,106 @@
+
+@import "tailwindcss";
+
+@source "../views/**/*.blade.php";
+@source "../js/**/*.js";
+
+:root {
+    --deep-navy: #0F172A;
+    --classic-navy: #1E3A5F;
+    --muted-blue: #334E68;
+    --soft-gray: #E5E7EB;
+    --light-gray: #F3F4F6;
+}
+
+.bg-deep-navy {
+    background-color: var(--deep-navy);
+}
+
+.bg-classic-navy {
+    background-color: var(--classic-navy);
+}
+
+.bg-muted-blue {
+    background-color: var(--muted-blue);
+}
+
+.text-deep-navy {
+    color: var(--deep-navy);
+}
+
+.text-soft-gray {
+    color: var(--soft-gray);
+}
+
+.border-classic-navy {
+    border-color: var(--classic-navy);
+}
+
+.border-muted-blue {
+    border-color: var(--muted-blue);
+}
+
+
+/* CUSTOM ADMIN & PUBLIC THEME */
+
+.bg-deep-navy {
+    background-color: #0F172A;
+}
+
+.bg-classic-navy {
+    background-color: #1E3A5F;
+}
+
+.bg-muted-blue {
+    background-color: #64748B;
+}
+
+.bg-light-gray {
+    background-color: #F3F4F6;
+}
+
+.text-deep-navy {
+    color: #0F172A;
+}
+
+.text-classic-navy {
+    color: #1E3A5F;
+}
+
+.text-muted-blue {
+    color: #64748B;
+}
+
+.text-soft-gray {
+    color: #94A3B8;
+}
+
+.text-pure-white {
+    color: #FFFFFF;
+}
+
+.border-classic-navy {
+    border-color: #1E3A5F;
+}
+
+.border-muted-blue {
+    border-color: #64748B;
+}
+
+.bg-pure-white {
+    background-color: #FFFFFF;
+}
+
+.text-pure-warning {
+    color: #D97706;
+}
+
+.font-display,
+.font-headline {
+    font-family: 'Playfair Display', serif;
+}
+
+.font-body,
+.font-label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
