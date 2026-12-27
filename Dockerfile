@@ -86,5 +86,8 @@ EXPOSE 80
 # complete `frankenphp run ...` invocation (flags alone would not work).
 CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \
-    CMD curl -fsS http://localhost:80/images/news-placeholder.svg >/dev/null 2>&1 || exit 1
+# Probe Laravel's own health endpoint (/up) using PHP only.
+# The base image is debian-slim based and does NOT ship `curl`, so a curl-based
+# probe would fail with "command not found" and mark the container unhealthy.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s \
+    CMD php -r 'exit(@file_get_contents("http://127.0.0.1:80/up", false, stream_context_create(["http" => ["timeout" => 3]])) === false ? 1 : 0);'

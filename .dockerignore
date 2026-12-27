@@ -19,8 +19,20 @@
 /public/hot
 /public/storage
 
+# Rebuildable runtime caches — Laravel regenerates every one of these at boot.
+# Baking them in is actively harmful:
+#   bootstrap/cache/config.php  -> freezes BUILD-TIME env, ignores Vercel's
+#                                  runtime env vars (and leaks local creds)
+#   bootstrap/cache/services.php / packages.php -> stale provider manifest
+#   storage/framework/views/*.php -> stale compiled Blade templates
+/storage/logs/*
+/storage/framework/views/*
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/bootstrap/cache/*.php
+/bootstrap/cache/*.tmp
+
 # Local runtime state
-/storage/logs/*.log
 /.phpunit.result.cache
 /*.log
 
