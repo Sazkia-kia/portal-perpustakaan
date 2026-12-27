@@ -64,6 +64,29 @@ return [
             ]) : [],
         ],
 
+        /*
+        |----------------------------------------------------------------------
+        | MySQL SOURCE (read-only) — for the data migration to Supabase
+        |----------------------------------------------------------------------
+        | This connection is ONLY used to READ from the local MySQL database.
+        | The primary Laravel connection ('default') remains pgsql (Supabase).
+        | Credentials come from MYSQL_SOURCE_* env vars (kept in .env, gitignored).
+        */
+        'mysql_source' => [
+            'driver' => 'mysql',
+            'host' => env('MYSQL_SOURCE_HOST', '127.0.0.1'),
+            'port' => env('MYSQL_SOURCE_PORT', '3306'),
+            'database' => env('MYSQL_SOURCE_DATABASE', 'db_portal_perpustakaan'),
+            'username' => env('MYSQL_SOURCE_USERNAME', 'root'),
+            'password' => env('MYSQL_SOURCE_PASSWORD', ''),
+            'charset' => env('MYSQL_SOURCE_CHARSET', 'utf8mb4'),
+            'collation' => env('MYSQL_SOURCE_COLLATION', 'utf8mb4_unicode_ci'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+        ],
+
         'mariadb' => [
             'driver' => 'mariadb',
             'url' => env('DB_URL'),
@@ -107,6 +130,9 @@ return [
             'search_path' => 'public',
             // Supabase requires TLS: set DB_SSLMODE=require in production.
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            'options' => extension_loaded('pdo_pgsql') ? array_filter([
+                PDO::ATTR_EMULATE_PREPARES => true,
+            ]) : [],
         ],
 
         'sqlsrv' => [
@@ -159,7 +185,7 @@ return [
 
         'options' => [
             'cluster' => env('REDIS_CLUSTER', 'redis'),
-            'prefix' => env('REDIS_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-database-'),
+            'prefix' => env('REDIS_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')) . '-database-'),
             'persistent' => env('REDIS_PERSISTENT', false),
         ],
 

@@ -3,6 +3,11 @@
 # Docs: https://vercel.com/docs/functions/runtimes/container
 #       https://frankenphp.dev/docs/laravel/
 # The container must listen on port 80 (Vercel routes traffic to 80 by default).
+#
+# NOTE: "Dockerfile.vercel" is an IDENTICAL copy of this file. Vercel prefers
+# Dockerfile.vercel so the Container preset always wins over framework
+# detection (this is what prevents .php files from being served as downloads).
+# If you edit this file, copy it over Dockerfile.vercel so they stay in sync.
 
 ########################################################
 # Stage 1 — Build Vite assets (public/build)
@@ -39,10 +44,14 @@ RUN composer dump-autoload --optimize --no-dev --no-scripts
 ########################################################
 # Stage 3 — Runtime (FrankenPHP / Caddy)
 ########################################################
-FROM dunglas/frankenphp:latest
+# Pin to PHP 8.4: satisfies composer's "php": "^8.3" and matches local dev
+# (8.4.1), while avoiding untested major jumps (e.g. PHP 8.6 dropped mbstring).
+# Tag pattern: dunglas/frankenphp:<frankenphp-version>-php<php-version>-<os>
+FROM dunglas/frankenphp:1-php8.4
 
 # PHP extensions required by Laravel + Supabase PostgreSQL.
-# Note: PHP 8.6 images no longer bundle mbstring/PECL, so install explicitly.
+# pdo_pgsql is needed for Supabase; mbstring ships in PHP 8.4 but is listed
+# explicitly (install-php-extensions is idempotent and skips what exists).
 RUN install-php-extensions pdo_pgsql mbstring zip bcmath
 
 WORKDIR /app

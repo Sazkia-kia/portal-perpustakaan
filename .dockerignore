@@ -35,3 +35,15 @@
 /.zed
 .DS_Store
 Thumbs.db
+
+# Local design/prototype/backup artefacts — not part of the running app
+/backup-revisi
+/design
+/prototype
+
+# Agent / editor notes (NOT .npmrc — it must stay in the build context so
+# `npm ci` keeps ignore-scripts=true and behaves exactly like local builds)
+/AGENTS.md
+/CLAUDE.md
+/.editorconfig
+/.gitattributes
